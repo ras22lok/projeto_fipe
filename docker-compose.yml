@@ -1,0 +1,85 @@
+services:
+  # -------------------------------
+  # API-1 (responsável por REST e carga inicial)
+  # -------------------------------
+  api1:
+    build:
+      context: ./api-1
+      dockerfile: Dockerfile
+      args:
+        PHP_VERSION: '8.3-fpm'
+    container_name: api1
+    restart: always
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mysql
+      - redis
+      - rabbitmq
+    volumes:
+      - ./api-1:/var/www
+
+  # -------------------------------
+  # API-2 (consome fila e salva no banco)
+  # -------------------------------
+  api2:
+    build:
+      context: ./api-2
+      dockerfile: Dockerfile
+    container_name: api2
+    restart: always
+    depends_on:
+      - mysql
+      - redis
+      - rabbitmq
+    volumes:
+      - ./api-2:/var/www
+
+  # -------------------------------
+  # MySQL
+  # -------------------------------
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: fipe
+      MYSQL_USER: fipe_user
+      MYSQL_PASSWORD: "3eiPA5N-197_5'|"
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  # -------------------------------
+  # Redis
+  # -------------------------------
+  redis:
+    image: redis:7
+    container_name: redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  # -------------------------------
+  # RabbitMQ (com UI de gestão)
+  # -------------------------------
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+volumes:
+  mysql_data:
+
+networks:
+  rede-FIPE:
+    driver: bridge 
+

@@ -1,0 +1,54 @@
+# Diretórios padrão do Laravel
+/vendor
+/node_modules
+/public/storage
+/storage/*.key
+/storage/app/public
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+
+# Arquivos de ambiente
+.env
+.env.*
+
+# Arquivos de cache e debug
+.phpunit.result.cache
+.php-cs-fixer.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+.pnpm-debug.log
+
+# IDEs e editores
+/.idea
+/.vscode
+*.sublime-project
+*.sublime-workspace
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Arquivos extras
+*.log
+*.sql
+*.sqlite
+*.bak
+
+# Composer
+composer.lock
+
+# Laravel Mix
+/public/hot
+/public/mix-manifest.json
+/public/css
+/public/js
+
+# Test coverage
+coverage/
+
+# PHPUnit
+.phpunit.result.cache
